@@ -4,22 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Детская школа искусств — г. Корсаков</title>
+    <meta name="description" content="Муниципальная детская школа искусств города Корсакова, Сахалинская область. Наш адрес, телефон и анонсы событий.">
     <style>
         :root {
             --brand: #a84200;
             --brand-dark: #8a3600;
+            --brand-light: #d97b4a;
             --gold: #e8b04b;
             --cream: #fdf8f2;
             --text: #3d2b1f;
             --muted: #8a7a6e;
         }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
+
         body {
             font-family: 'Segoe UI', 'PT Sans', Arial, sans-serif;
             background: var(--cream);
             color: var(--text);
             line-height: 1.6;
         }
+
+        /* ===== Шапка ===== */
         header {
             position: relative;
             background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 55%, #c25a1d 100%);
@@ -29,91 +35,211 @@
             overflow: hidden;
         }
         header::before, header::after {
-            content: ""; position: absolute; border-radius: 50%; opacity: .15;
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            opacity: .15;
         }
         header::before { width: 260px; height: 260px; background: #fff; top: -120px; left: -80px; }
-        header::after { width: 340px; height: 340px; background: var(--gold); bottom: -200px; right: -100px; }
+        header::after  { width: 340px; height: 340px; background: var(--gold); bottom: -200px; right: -100px; }
+
         header .logo {
-            position: absolute; top: 12px; left: 12px;
-            width: 86px; height: 86px; border-radius: 50%;
-            box-shadow: 0 4px 14px rgba(0,0,0,.25); z-index: 2;
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            box-shadow: 0 4px 14px rgba(0,0,0,.25);
+            z-index: 2;
         }
         header h1 {
-            font-family: Georgia, serif;
+            font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(26px, 4.5vw, 40px);
             letter-spacing: 1px;
-            position: relative; z-index: 2;
+            position: relative;
+            z-index: 2;
         }
         header p.subtitle {
             margin-top: 8px;
             font-size: clamp(14px, 2vw, 18px);
             color: #ffe6d2;
-            position: relative; z-index: 2;
+            position: relative;
+            z-index: 2;
         }
         .header-line {
-            width: 90px; height: 3px; background: var(--gold);
-            margin: 14px auto 0; border-radius: 3px;
-            position: relative; z-index: 2;
+            width: 90px; height: 3px;
+            background: var(--gold);
+            margin: 14px auto 0;
+            border-radius: 3px;
+            position: relative;
+            z-index: 2;
         }
+
+        /* ===== Контейнер ===== */
         .container {
-            display: flex; flex-wrap: wrap; gap: 24px;
-            margin: 30px auto; max-width: 1200px; padding: 0 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 30px auto;
+            max-width: 1200px;
+            padding: 0 16px;
         }
+
+        /* ===== Основной блок ===== */
         main { flex: 1 1 62%; min-width: 280px; }
+
         .card {
-            background: #fff; border-radius: 16px;
+            background: #fff;
+            border-radius: 16px;
             box-shadow: 0 6px 22px rgba(90, 40, 10, .10);
-            padding: 26px; margin-bottom: 24px;
+            padding: 26px;
+            margin-bottom: 24px;
             transition: transform .25s ease, box-shadow .25s ease;
         }
         .card:hover {
             transform: translateY(-3px);
             box-shadow: 0 10px 30px rgba(90, 40, 10, .15);
         }
+
         .card h2 {
-            font-family: Georgia, serif; color: var(--brand);
-            text-align: center; font-size: 26px; margin-bottom: 6px;
+            font-family: Georgia, serif;
+            color: var(--brand);
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 6px;
         }
-        .card .h-note { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+        .card .h-note {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
         .image-container { text-align: center; }
         .image-container img {
-            max-width: 100%; height: auto; border-radius: 12px;
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
             box-shadow: 0 4px 16px rgba(0,0,0,.12);
             transition: transform .3s ease;
         }
         .image-container img:hover { transform: scale(1.015); }
-        .qr-card { border: 2px dashed var(--gold); text-align: center; }
-        .qr-card p {
-            font-family: Georgia, serif; font-size: 20px;
-            color: var(--brand); margin-bottom: 16px;
+
+        /* Кликабельные картинки */
+        a.zoom {
+            display: inline-block;
+            position: relative;
+            cursor: zoom-in;
+            line-height: 0;
         }
-        .qr-card .image-container img { max-width: 300px; }
-        aside.sidebar { flex: 1 1 30%; min-width: 250px; }
+        a.zoom::after {
+            content: "\1F50D";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 38px; height: 38px;
+            background: rgba(255,255,255,.92);
+            color: var(--brand);
+            border-radius: 50%;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,.25);
+            opacity: 0;
+            transition: opacity .25s ease;
+            pointer-events: none;
+        }
+        a.zoom:hover::after { opacity: 1; }
+
+        /* ===== Лайтбокс ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(30, 15, 5, .88);
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            cursor: zoom-out;
+        }
+        .lightbox.open { display: flex; animation: fadeIn .25s ease; }
+        .lightbox img {
+            max-width: 95%;
+            max-height: 92vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.5);
+            cursor: default;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ===== Блок с QR-кодом ===== */
+        .qr-card {
+            border: 2px dashed var(--gold);
+            text-align: center;
+        }
+        .qr-card p {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            color: var(--brand);
+            margin-bottom: 16px;
+        }
+        .qr-card .image-container img {
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,.15);
+            max-width: 300px;
+        }
+
+        /* ===== Боковая колонка ===== */
+        aside.sidebar {
+            flex: 1 1 30%;
+            min-width: 250px;
+        }
+
         .contacts {
             background: linear-gradient(160deg, #fff 0%, #fff7ee 100%);
             border-top: 5px solid var(--gold);
-            border-radius: 16px; padding: 24px;
+            border-radius: 16px;
+            padding: 24px;
             box-shadow: 0 6px 22px rgba(90, 40, 10, .10);
         }
         .contacts h3 {
-            font-family: Georgia, serif; color: var(--brand);
-            font-size: 20px; margin-bottom: 14px;
-            padding-bottom
-09:53
-: 8px; border-bottom: 2px solid #f3e3d3;
+            font-family: Georgia, serif;
+            color: var(--brand);
+            font-size: 20px;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f3e3d3;
         }
-        .contacts .item { display: flex; gap: 10px; margin-bottom: 14px; font-size: 15px; }
+        .contacts .item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
         .contacts .item svg { flex: 0 0 20px; margin-top: 3px; }
         .contacts a { color: var(--brand); text-decoration: none; }
         .contacts a:hover { text-decoration: underline; }
+
+        /* ===== Подвал ===== */
         footer {
-            background: var(--brand-dark); color: #ffdfc5;
-            text-align: center; padding: 18px 16px; margin-top: 30px; font-size: 14px;
+            background: var(--brand-dark);
+            color: #ffdfc5;
+            text-align: center;
+            padding: 18px 16px;
+            margin-top: 30px;
+            font-size: 14px;
         }
         footer strong { color: #fff; }
+
+        /* ===== Мобильная версия ===== */
         @media (max-width: 820px) {
             header .logo { position: static; margin-bottom: 12px; }
             main, aside.sidebar { flex: 1 1 100%; }
+            a.zoom::after { opacity: 1; width: 34px; height: 34px; font-size: 16px; }
         }
     </style>
 </head>
@@ -127,51 +253,82 @@
 </header>
 
 <div class="container">
+
     <main>
+
+        <!-- Афиша -->
         <section class="card">
             <h2>Афиша</h2>
-            <p class="h-note">Ближайшие события и концерты</p>
+            <p class="h-note">Ближайшие события и концерты · нажмите на картинку, чтобы увеличить</p>
             <div class="image-container">
-                <img src="img/Afisha5.png" alt="Афиша — ближайшие события ДШИ">
+                <a class="zoom" href="img/Afisha5.png"><img src="img/Afisha5.png" alt="Афиша — ближайшие события ДШИ"></a>
             </div>
+
             <!--
             <div class="image-container">
-                <img src="img/Afisha4.png" alt="Афиша">
+                <a class="zoom" href="img/Afisha4.png"><img src="img/Afisha4.png" alt="Афиша"></a>
             </div>
             Это комментарий
             -->
         </section>
 
+        <!-- QR-код оценки -->
         <section class="card qr-card">
             <p>Чтобы оценить работу организации<br><strong>МАУ&nbsp;ДО «ДШИ»</strong>, используйте QR-код</p>
             <div class="image-container">
-                <img src="img/qr-810340000.jpg" alt="QR-код для оценки работы школы">
+                <a class="zoom" href="img/qr-810340000.jpg"><img src="img/qr-810340000.jpg" alt="QR-код для оценки работы школы"></a>
             </div>
         </section>
+
     </main>
 
     <aside class="sidebar">
         <div class="contacts">
             <h3>Как нас найти</h3>
             <div class="item">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a84200" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a84200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>г. Корсаков, ул. Советская, 14</span>
             </div>
             <div class="item">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a84200" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a84200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                 <a href="tel:+74243544390">+7 (42435) 44390</a>
             </div>
             <div class="item">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a84200" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a84200" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
                 <a href="mailto:kgo.maudodshi@sakhalin.gov.ru">kgo.maudodshi@sakhalin.gov.ru</a>
             </div>
         </div>
     </aside>
+
 </div>
 
 <footer>
     <strong>МАУ ДО «Детская школа искусств»</strong> · г. Корсаков, Сахалинская область
 </footer>
+
+<!-- Лайтбокс: показывает картинку в полном размере -->
+<div class="lightbox" id="lightbox"><img src="" alt=""></div>
+
+<script>
+    // Клик по картинке → показать в полном размере
+    document.querySelectorAll('a.zoom').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            var box = document.getElementById('lightbox');
+            box.querySelector('img').src = this.getAttribute('href');
+            box.classList.add('open');
+        });
+    });
+
+    // Закрытие по клику или клавише Esc
+    var box = document.getElementById('lightbox');
+    box.addEventListener('click', function(e) {
+        if (e.target === box) box.classList.remove('open');
+    });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') box.classList.remove('open');
+    });
+</script>
 
 </body>
 </html>
