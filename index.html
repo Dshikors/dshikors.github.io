@@ -37,7 +37,7 @@
             flex-wrap: nowrap;
             margin: 0 auto;
             max-width: 100%;
-            height: calc(100vh - 130px); /* высота под шапку/подвал, если они нужны */
+            height: calc(100vh - 130px);
         }
         main {
             flex: 1 1 100%;
@@ -58,21 +58,13 @@
         .image-container img {
             width: 100%;
             height: 100%;
-            object-fit: contain; /* картинка на весь экран без искажений */
+            object-fit: contain;
             display: block;
         }
-        .sidebar {
-            display: none; /* скрываем боковую панель, чтобы картинка занимала весь экран */
-        }
-        nav {
-            display: none;
-        }
-        footer {
-            display: none;
-        }
-        hr {
-            display: none;
-        }
+        .sidebar,
+        nav,
+        footer,
+        hr,
         p {
             display: none;
         }
