@@ -2,37 +2,54 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=9">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Детская школа искусств</title>
     <style>
-        html, body {
-            width: 100%;
-            height: 100%;
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
             margin: 0;
             padding: 0;
-            overflow: hidden;
-            background: #000 !important;
+            color: #333;
+        }
+        header {
+            background: #a84200;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            position: relative;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+        main {
+            flex: 1 1 100%;
+            padding: 15px;
         }
         .image-container {
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: #000;
-        }
-        .image-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+            text-align: center;
+            margin: 20px 0;
         }
     </style>
 </head>
 <body>
-    <div class="image-container">
-        <img src="img/Afisha7.jpg" alt="Афиша">
+    <header>
+        <h1>Детская школа искусств</h1>
+        <p>г. Корсаков, Сахалинская область</p>
+    </header>
+    <div class="container">
+        <main>
+            <div class="image-container">
+                <img src="img/Afisha7.png" alt="Афиша мероприятий школы искусств" style="max-width: 100%; height: auto;">
+            </div>
+        </main>
     </div>
 </body>
 </html>
